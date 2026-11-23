@@ -212,6 +212,53 @@ typedef std::vector<float> vector_FLOAT;
     int dimy = -1, bool useTexScale = true ) const;
   virtual const Material *glMaterial() const;
   virtual const AObjectPalette* glPalette( unsigned tex = 0 ) const;
+
+  const set_STRING & shaderModules() const;
+  void setShaderModules( const set_STRING & modules );
+  void addShaderModule( const std::string & name );
+  void removeShaderModule( const std::string & name );
+  vector_FLOAT shaderParameter( const std::string & module,
+                                const std::string & parameter ) const;
+  /** Sets the value of a shader module parameter for this object (one
+      float per component). Takes effect at the next repaint: no shader
+      recompilation. */
+  void setShaderParameter( const std::string & module,
+                           const std::string & parameter,
+                           const vector_FLOAT & value );
+  /// Forgets the value set for a parameter: the default is used again.
+  void resetShaderParameter( const std::string & module,
+                             const std::string & parameter );
+  /// Values set on this object: module name -> parameter name -> value.
+  const SIP_PYOBJECT shaderParameters() const /Factory/;
+%MethodCode
+  PyObject *res = PyDict_New();
+  for( auto it : sipCpp->shaderParameters() )
+  {
+    std::string key = it.first;
+    PyObject *sp = PyDict_New();
+    PyDict_SetItemString( res, key.c_str(), sp );
+    for( auto v : it.second )
+    {
+      PyObject *ar = PyTuple_New( v.second.size() );
+      size_t i = 0;
+      for( auto x : v.second )
+      {
+        PyTuple_SetItem( ar, i, PyFloat_FromDouble( x ) );
+        ++i;
+      }
+      PyDict_SetItemString( sp, v.first.c_str(), ar );
+    }
+  }
+  sipRes = res;
+%End
+
+  virtual bool useDepthPeeling() const;
+  virtual std::string glVertexShaderTemplate() const;
+  virtual std::string glFragmentShaderTemplate() const;
+  virtual std::string glGeometryShaderTemplate() const;
+  virtual bool glGeometryShaderEnabled() const;
+  virtual void setGeometryShaderEnabled(bool enabled);
+  virtual void updateObjectUniforms(QOpenGLShaderProgram* shader);
 };
 
 };
