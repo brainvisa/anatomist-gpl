@@ -31,7 +31,9 @@
 #
 # The fact that you are presently reading this means that you have had
 # knowledge of the CeCILL license version 2 and that you accept its terms.
-typessub.update({'anatomist::EventHandler':
+
+typessub.update({
+    'anatomist::EventHandler':
                  {'typecode': 'EventHandler',
                   'pyFromC': '',
                   'CFromPy': '',
@@ -511,10 +513,7 @@ typessub.update({'anatomist::EventHandler':
                      'PyType': 'anatomist::RefGLItem',
                      'sipClass': 'anatomist_RefGLItem',
                      'typeinclude': '#include <anatomist/primitive/primitive.h>',
-                     'sipinclude': '#if SIP_VERSION < 0x040700\n'
-                     '#include "sipanatomistsiprc_ptr_GLItem.h"\n'
-                     '#endif\n'
-                     '#include <pyanatomist/refglitem.h>\n'
+                     'sipinclude': '#include <pyanatomist/refglitem.h>\n'
                      '#include <anatomist/primitive/primitive.h>',
                      'module': 'anatomist',
                      'testPyType': 'pyanatomistObjectRefGLItem_Check',
@@ -536,12 +535,50 @@ typessub.update({'anatomist::EventHandler':
                   'sipinclude': '',
                   },
 
-    })
+                 'anatomist::IShaderModule':
+                 {'typecode': 'IShaderModule',
+                  'pyFromC': 'pyanatomistConvertFrom_anatomist_IShaderModule',
+                  'CFromPy': 'pyanatomistConvertTo_anatomist_IShaderModule',
+                  'deref': '*',
+                  'pyderef': '*',
+                  'address': '&',
+                  'pyaddress': '&',
+                  'defScalar': '',
+                  'defNumpyBindings': '',
+                  'new': 'new anatomist::IShaderModule',
+                  'NumType': 'PyArray_OBJECT',
+                  'PyType': 'anatomist::IShaderModule',
+                  'sipClass': 'anatomist_IShaderModule',
+                  'typeinclude': '#include <anatomist/surface/IShaderModule.h>',
+                  'sipinclude': '#include <pyanatomist/ishadermodule.h>',
+                  'testPyType': 'pyanatomistIShaderModule_Check',
+                  },
 
-if qt_version[0] >= 4:
-    typessub['QPixmap']['sipinclude'] = '#if SIP_VERSION < 0x040700\n' \
-        '#include "sipQtGuiQPixmap.h"\n' \
-        '#endif\n' \
-        '#include <pyanatomist/anaqpixmap.h>'
+                 'anatomist::ShaderParameter':
+                 {'typecode': 'ShaderParameter',
+                  'pyFromC': 'pyanatomistConvertFrom_anatomist_ShaderParameter',
+                  'CFromPy': 'pyanatomistConvertTo_anatomist_ShaderParameter',
+                  'castFromSip': '(anatomist::ShaderParameter *)',
+                  'deref': '*',
+                  'pyderef': '*',
+                  'address': '&',
+                  'pyaddress': '&',
+                  'defScalar': '',
+                  'defNumpyBindings': '',
+                  'new': 'new anatomist::ShaderParameter',
+                  'NumType': 'PyArray_OBJECT',
+                  'PyType': 'anatomist::ShaderParameter',
+                  'sipClass': 'anatomist_ShaderParameter',
+                  'typeinclude': '#include <anatomist/surface/IShaderModule.h>',
+                  'sipinclude': '#include <pyanatomist/ishadermodule.h>',
+                  'testPyType': 'pyanatomistShaderParameter_Check',
+                  },
+
+})
+
+typessub['QPixmap']['sipinclude'] = '#if SIP_VERSION < 0x040700\n' \
+    '#include "sipQtGuiQPixmap.h"\n' \
+    '#endif\n' \
+    '#include <pyanatomist/anaqpixmap.h>'
 
 completeTypesSub(typessub)

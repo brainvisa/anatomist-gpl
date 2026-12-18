@@ -89,6 +89,11 @@
 %Include minipalette.sip
 %Include rendercontext.sip
 
+%Include shadertypes.sip
+%Include ishadermodule.sip
+%Include vector_ShaderParameter.sip
+%Include rcptr_IShaderModule.sip
+
 
 class AnatomistSip
 {

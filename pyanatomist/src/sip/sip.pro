@@ -15,6 +15,7 @@ SIPS = anatomist_VOID.sip
 HEADERS = anaqpixmap.h \
           awindow.h \
           aobject.h \
+          ishadermodule.h \
           objectmenu.h \
           palette.h \
           referential.h \

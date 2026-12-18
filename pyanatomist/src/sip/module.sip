@@ -24,7 +24,11 @@ protected:
   virtual void actionsDeclaration();
   virtual void controlsDeclaration();
   virtual void controlGroupsDeclaration();
-
+  virtual void shaderModulesDeclaration();
+%Docstring
+  Registers the shader modules of this module in ShaderModuleRegistry
+  (see IShaderModule). Called by init(). Default: none.
+%End
 private:
   Module( const anatomist::Module & );
 };
