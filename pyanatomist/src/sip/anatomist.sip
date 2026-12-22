@@ -93,6 +93,7 @@
 %Include ishadermodule.sip
 %Include vector_ShaderParameter.sip
 %Include rcptr_IShaderModule.sip
+%Include vector_rc_ptr_IShaderModule.sip
 %Include shadermoduleregistry.sip
 
 

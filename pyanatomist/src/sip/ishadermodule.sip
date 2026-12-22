@@ -51,7 +51,7 @@ namespace anatomist
     public:
       virtual ~IShaderModule();
 
-      virtual std::string name() const;
+      virtual std::string name() const = 0;
 %Docstring
       Unique name of the module, "<owner>.<module>",
       e.g. "anatomist.blinnPhong" or "monplugin.contour".
@@ -60,7 +60,7 @@ namespace anatomist
       the program cache key.
 %End
 
-      virtual ShaderKind kind() const;
+      virtual ShaderKind kind() const = 0;
 %Docstring
       Illumination model or effect.
 %End
